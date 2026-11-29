@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["GUEST", "ADMIN", "MANAGER"] }
+      },
+      "required": ["email", "name", "role"]
+    },
+    "Hotel": {
+      "title": "Hotel",
+      "description": "Hotel property details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 255 },
+        "city": { "type": "string" },
+        "managerCode": { "type": "string" }
+      },
+      "required": ["name", "city"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Hotel room details",
+      "type": "object",
+      "properties": {
+        "hotelId": { "type": "string" },
+        "roomNumber": { "type": "string" },
+        "roomType": { "type": "string" },
+        "pricePerNight": { "type": "number" }
+      },
+      "required": ["hotelId", "roomNumber", "roomType", "pricePerNight"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Room reservation",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "userId": { "type": "string" },
+        "guestName": { "type": "string" },
+        "guestPhone": { "type": "string" },
+        "checkIn": { "type": "string" },
+        "checkOut": { "type": "string" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "CANCELLED"] }
+      },
+      "required": ["roomId", "userId", "guestName", "checkIn", "checkOut", "totalPrice", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Hotel guest review",
+      "type": "object",
+      "properties": {
+        "hotelId": { "type": "string" },
+        "userId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" }
+      },
+      "required": ["hotelId", "userId", "rating"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/hotels/{hotelId}": {
+      "schema": { "$ref": "#/entities/Hotel" },
+      "description": "Hotels collection"
+    },
+    "/hotels/{hotelId}/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Rooms subcollection"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Bookings collection"
+    },
+    "/hotels/{hotelId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Reviews collection"
+    }
+  }
+}

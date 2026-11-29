@@ -1,0 +1,6 @@
+{
+  "name": "StayLuxe Hotel Booking Platform",
+  "description": "Enterprise-grade hotel booking platform MVP with PostgreSQL, Express, Firebase Auth, Stripe payments, and advanced search filters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
